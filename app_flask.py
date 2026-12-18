@@ -1,30 +1,52 @@
-from flask import Flask, render_template, request, jsonify
-import numpy as np
-import os
+"""Fictional cohort simulation. No individual health data or clinical use."""
 
-app = Flask(__name__)
+import json
+from pathlib import Path
+from flask import Flask, request, jsonify
 
-# This is where you would load and use your models if you were using them.
-# For this demonstration, we'll stick to the rule-based front-end.
-# For a real application, you would load models here:
-# import joblib
-# survival_regressor = joblib.load('survival_regressor.joblib')
-# cost_regressor = joblib.load('cost_regressor.joblib')
+WEB = Path(__file__).parent / "web"
+app = Flask(__name__, static_folder=str(WEB), static_url_path="")
+app.config["MAX_CONTENT_LENGTH"] = 4096
+DATA = json.loads((WEB / "model.json").read_text())
 
-@app.route('/')
+
+def predict(features):
+    if not isinstance(features, dict) or set(features) != set(DATA["features"]):
+        raise ValueError("Provide exactly the four cohort indices.")
+    vector = [features[k] for k in DATA["features"]]
+    if any(type(v) not in (int, float) or not 0 <= v <= 100 for v in vector):
+        raise ValueError("Each value must be a number from 0 to 100.")
+
+    def walk(tree):
+        node = tree[0]
+        while node[0] >= 0:
+            feature, threshold, left, right, _ = node
+            node = tree[left if vector[feature] <= threshold else right]
+        return node[4]
+
+    return {
+        key: round(sum(map(walk, m["trees"])) / len(m["trees"]), 3)
+        for key, m in DATA["models"].items()
+    }
+
+
+@app.get("/")
 def index():
-    return render_template('index.html')
+    return app.send_static_file("index.html")
 
-@app.route('/predict', methods=['POST'])
-def predict():
-    # This is where you would process the form data from the front-end
-    # and run your prediction logic.
-    # The JavaScript code you have already handles this on the client-side.
-    # For a full implementation, the logic from script.js would move here.
-    data = request.json
-    # ... your Python prediction logic here ...
-    # For this demonstration, we'll return a placeholder response
-    return jsonify({'result': 'Prediction successful!'})
 
-if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0')
+@app.post("/predict")
+def api():
+    try:
+        return jsonify(synthetic=True, outputs=predict(request.get_json(silent=True)))
+    except ValueError as ex:
+        return jsonify(error=str(ex)), 400
+
+
+@app.get("/health")
+def health():
+    return jsonify(ready=True, synthetic=True)
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=8093)

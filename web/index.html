@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Liver health | Visit planner</title>
+    <meta name="referrer" content="no-referrer" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header><b>Liver health</b><span>Private visit planner</span></header>
+    <main>
+      <section id="planner">
+        <p class="flag">Prepare for a medical visit</p>
+        <h1>Let’s review your symptoms.</h1>
+        <p>
+          Answer eight questions to prepare a summary for a clinician. Only a medical evaluation can
+          confirm or rule out liver cancer. This page keeps answers in memory and never sends them
+          to a server.
+        </p>
+        <div class="urgent" id="warning" aria-live="assertive">
+          Vomiting blood, black tarry stools or sudden confusion? Seek emergency care now. Do not
+          wait to finish the form.
+        </div>
+        <div id="steps" class="visitgrid">
+          <form id="visit" autocomplete="off">
+            <div class="row">
+              <span class="flag" id="stage"></span><small id="answered"></small>
+            </div>
+            <progress id="progress" max="8" value="0"></progress>
+            <h2 id="questionsTitle" tabindex="-1">Symptoms</h2>
+            <div id="questions"></div>
+            <div class="row">
+              <button type="button" id="prev">Back</button
+              ><button id="continue" class="go">Continue</button>
+            </div>
+          </form>
+          <aside>
+            <h2>What can I learn?</h2>
+            <p>
+              See which symptoms to mention, what to ask about testing and how to organize treatment
+              quotes. You can choose “Unsure” for any item.
+            </p>
+            <hr />
+            <h2>How is cancer confirmed?</h2>
+            <p>
+              A specialist may use blood tests and imaging such as ultrasound, CT or MRI. Some cases
+              also need a biopsy.
+            </p>
+            <a
+              href="https://www.nhs.uk/conditions/liver-cancer/tests-and-next-steps/"
+              target="_blank"
+              rel="noreferrer"
+              >How liver cancer is investigated ↗</a
+            >
+          </aside>
+        </div>
+        <section id="results" hidden>
+          <div class="lower">
+            <p class="flag">Your visit summary</p>
+            <h2 tabindex="-1" id="nextAction"></h2>
+            <p id="explanation"></p>
+            <h3>What to discuss</h3>
+            <ul id="notes"></ul>
+            <p>
+              <strong>Diagnosis is undetermined.</strong> Take this summary to a clinician. They can
+              advise on examination, blood tests, scans or a biopsy. Ask which tests are appropriate
+              and when to follow up.
+            </p>
+            <div class="buttons">
+              <button id="edit">Edit answers</button><button id="print">Print summary</button
+              ><button id="clear">Clear answers</button>
+            </div>
+          </div>
+          <div class="resources">
+            <section class="lower">
+              <p class="flag">Population context</p>
+              <h2>Five-year relative survival</h2>
+              <p>
+                These US rates cover people diagnosed with liver or intrahepatic bile duct cancer
+                during 2016–2022. They compare survival with the general population. They cannot
+                predict your outcome or identify a stage from your symptoms.
+              </p>
+              <div id="rates">
+                <p>All stages combined <strong>21.9%</strong></p>
+                <p>Localized <strong>37.4%</strong></p>
+                <p>Regional <strong>13.4%</strong></p>
+                <p>Distant <strong>3.6%</strong></p>
+              </div>
+              <a
+                href="https://seer.cancer.gov/statfacts/html/livibd.html"
+                target="_blank"
+                rel="noreferrer"
+                >NCI SEER · US cancer statistics ↗</a
+              >
+            </section>
+            <section class="lower">
+              <p class="flag">Budget planner · INR</p>
+              <h2>Estimate out-of-pocket costs</h2>
+              <p>
+                Enter amounts quoted by your provider. Empty lines count as zero. Actual costs
+                depend on the diagnosis and care plan.
+              </p>
+              <form id="costs" autocomplete="off">
+                <label
+                  >Consultations and tests<input
+                    name="tests"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    max="100000000"
+                    placeholder="₹"
+                /></label>
+                <label
+                  >Hospital and treatment<input
+                    name="care"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    max="100000000"
+                    placeholder="₹"
+                /></label>
+                <label
+                  >Medicines and travel<input
+                    name="other"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    max="100000000"
+                    placeholder="₹"
+                /></label>
+                <label
+                  >Confirmed insurance coverage<input
+                    name="insurance"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    max="100000000"
+                    placeholder="₹"
+                /></label>
+                <div role="status" id="balance">Enter a quote to see your total.</div>
+              </form>
+            </section>
+          </div>
+        </section>
+        <div class="sources">
+          Health information from the NHS ·
+          <a href="https://www.nhs.uk/conditions/liver-cancer/symptoms/">Symptoms</a> ·
+          <a href="https://www.nhs.uk/conditions/liver-cancer/causes/">Risk factors</a> ·
+          <a href="https://www.nhs.uk/conditions/cirrhosis/">Urgent signs</a> ·
+          <a href="https://www.nhs.uk/conditions/liver-cancer/tests-and-next-steps/">Tests</a>
+        </div>
+      </section>
+      <details class="lab">
+        <summary>Separate educational demo · Models trained on fictional cohorts</summary>
+        <p>
+          This experiment uses fictional scenarios only. Your answers above are never used by the
+          models.
+        </p>
+        <p class="flag">Synthetic data only</p>
+        <h2>Liver cancer cohort simulation</h2>
+        <p>
+          Explore how two models respond to fictional inputs. All relationships and outcomes are
+          simulated. This tool cannot diagnose cancer or estimate any person’s prognosis or costs.
+        </p>
+        <div id="status" role="status">Opening model data…</div>
+        <section hidden id="workspace">
+          <div class="columns">
+            <form>
+              <h2>Scenario</h2>
+              <div id="knobs"></div>
+              <button type="reset">Reset scenario</button>
+            </form>
+            <div class="output">
+              <div class="numbers">
+                <div><span>Simulated survival rate</span><strong id="survival"></strong></div>
+                <div><span>Fictional cost units</span><strong id="cost"></strong></div>
+              </div>
+              <div class="chart">
+                <div class="row">
+                  <h2>Test performance</h2>
+                  <select aria-label="Model" id="model">
+                    <option value="survival">Survival</option>
+                    <option value="cost">Cost</option>
+                  </select>
+                </div>
+                <p id="metrics"></p>
+                <div id="plot"></div>
+                <small
+                  >Each dot represents one test cohort. Points near the diagonal have smaller
+                  prediction errors. This chart stays fixed as you explore scenarios.</small
+                >
+              </div>
+            </div>
+          </div>
+          <section class="lower">
+            <h2>Feature importance</h2>
+            <p>
+              How much each index contributed to splits in the selected forest. These values
+              describe the simulation only.
+            </p>
+            <div id="bars"></div>
+          </section>
+          <details>
+            <summary>Dataset and evaluation</summary>
+            <p>
+              The generator creates 1,200 hypothetical cohorts from four independent indices. A
+              fixed random split holds out 300 cohorts. Each model has 24 decision trees. The two
+              targets never enter the inputs. MAE is the average absolute prediction error,
+              expressed in percentage points or fictional units.
+            </p>
+          </details>
+        </section>
+      </details>
+    </main>
+    <script src="visit.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
